@@ -82,8 +82,8 @@ That's it. You'll see a comparison like this (numbers are reproducible):
 | Method | Test acc | Params | Est. bytes | Ratio |
 |---|---|---|---|---|
 | Teacher FP32 | **0.975** | 5,898 | 23,592 | 1.00× |
-| Quantized INT8 | 0.970 | 5,898 | 5,898 | **4.00×** |
-| Quantized INT4 | 0.913 | 5,898 | 2,949 | **8.00×** |
+| Quantized INT8 | 0.970 | 5,898 | 6,312 | **3.74×** |
+| Quantized INT4 | 0.913 | 5,898 | 3,432 | **6.87×** |
 | Pruned 50% | 0.790 | 5,898 | 16,752 | 1.41× |
 | Pruned 70% | 0.675 | 5,898 | 10,272 | 2.30× |
 | Tiny student (distilled) | **0.945** | **334** | 1,336 | **17.66×** |

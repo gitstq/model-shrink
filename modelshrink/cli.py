@@ -41,7 +41,8 @@ def _pruned_bytes(model, value_bits=32, bias_bits=32):
 
 def _quant_bytes(model, bits):
     Wp, Bp = _weight_counts(model)
-    return metrics.dense_bytes(Wp + Bp, bits)
+    # quantize_model fake-quantizes weights only; biases remain FP32.
+    return metrics.dense_bytes(Wp, bits) + metrics.dense_bytes(Bp, 32)
 
 
 # --------------------------------------------------------------------------- #
@@ -93,7 +94,7 @@ def run_pipeline(seed=0, teacher_epochs=200, student_epochs=260, sparsity=0.5,
     mpq = copy.deepcopy(teacher)
     prune_model(mpq, sparsity=sparsity, scope="global")
     quantize_model(mpq, bits=8, scheme="symmetric")
-    add("Pruned 50% + INT8", mpq, _pruned_bytes(mpq, 8, 8), "combined")
+    add("Pruned 50% + INT8", mpq, _pruned_bytes(mpq, value_bits=8), "combined")
 
     # Tiny student: hard-only vs distilled from the teacher.
     student = MLP([f, student_hidden, k], seed=7)
